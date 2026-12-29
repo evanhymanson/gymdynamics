@@ -60,7 +60,7 @@ def compute_padding(h, w, stride):
 
     return pad_left, pad_top, pad_right, pad_bottom
 
-def process_batch(batch: torch.Tensor, stride: int, device: torch.device, pad_left, pad_top, pad_right, pad_bottom) -> torch.Tensor:
+def process_batch(batch: torch.Tensor, stride: int, device: torch.device) -> torch.Tensor:
     shape = batch.shape
 
     H, W = shape[2], shape[3]
