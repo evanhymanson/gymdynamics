@@ -5,4 +5,8 @@
 
 ## Get Main Gymnast Bounding Boxes
 
-1. Use larger YOLO model
+1. Baseline the Yolo26n model
+   - baseline can determine I am a person when actively doing gymnastics
+   - returns no bounding boxes for me when the confidence intervl is set to high
+
+2. Rotational inference
