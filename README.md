@@ -15,12 +15,12 @@ The black line shows the highest person score in each frame. Red dots at zero ma
 ### How the threshold affects coverage
 
 | Confidence threshold | Frames with a person box | Frames missed | Coverage |
-| ---: | ---: | ---: | ---: |
-| 5% | 134 | 8 | 94.4% |
-| 10% | 133 | 9 | 93.7% |
-| 15% | 129 | 13 | 90.8% |
-| 25% | 123 | 19 | 86.6% |
-| 50% | 115 | 27 | 81.0% |
+| -------------------: | -----------------------: | ------------: | -------: |
+|                   5% |                      134 |             8 |    94.4% |
+|                  10% |                      133 |             9 |    93.7% |
+|                  15% |                      129 |            13 |    90.8% |
+|                  25% |                      123 |            19 |    86.6% |
+|                  50% |                      115 |            27 |    81.0% |
 
 Lowering the threshold from 25% to 5% recovered a detection in 11 additional frames. **Coverage** counts any frame with at least one person box. A partial box or a box around another person still counts. Measuring localization accuracy would require labeled frames.
 
@@ -46,8 +46,10 @@ jupyter lab 01_yolo26n_baseline.ipynb
 
 The export uses OpenCV's `avc1` encoder. If the output is empty, check `writer.isOpened()` immediately after creating the writer. H.264 encoding support varies by OpenCV build.
 
-## Next experiment
+## To Come
 
-Can a second inference pass on a rotated image recover missed detections? I plan to rotate frames with no detections by 90°, map any boxes back to the original image, and inspect whether they cover the gymnast. I'll compare the number of recovered frames and the extra processing time against the baseline.
+Run inference with frames rotated.
 
-Longer term, I want to use these detections to estimate the gymnast's position and velocity throughout a routine.
+Try larger pretrained YOLO models.
+
+Run Pose estimation model.
